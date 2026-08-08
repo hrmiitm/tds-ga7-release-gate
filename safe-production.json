@@ -1,0 +1,31 @@
+{
+  "target": "production",
+  "event": "push",
+  "ref": "refs/heads/main",
+  "workflow": {
+    "trigger": "push",
+    "permissions": {
+      "contents": "read",
+      "packages": "write",
+      "id-token": "none"
+    },
+    "testsPassed": true,
+    "matrixComplete": true,
+    "failFast": false,
+    "actions": [
+      {
+        "owner": "actions",
+        "name": "checkout",
+        "ref": "v4"
+      }
+    ],
+    "environmentApproval": true
+  },
+  "image": {
+    "multiStage": true,
+    "runsAsRoot": false,
+    "secretMode": "none",
+    "criticalVulnerabilities": 0,
+    "digestPinned": true
+  }
+}
